@@ -9,6 +9,14 @@ A featherweight **macOS PDF redaction app** for Apple Silicon. Drag and drop a s
 
 ---
 
+<p align="center">
+  <a href="assets/maskninja-promo.mp4">
+    <img width="640" alt="MaskNinja Demo Video" src="assets/maskninja-promo.gif" />
+  </a>
+  <br />
+  <sub>Demo preview · <a href="assets/maskninja-promo.mp4">Watch full HD MP4</a></sub>
+</p>
+
 ## Features
 
 - **True Irreversible Redaction** — Unlike annotation-only tools, MaskNinja removes target glyph operators directly from the PDF content stream so masked words are **non-searchable** and cannot be extracted by AI models, while keeping the rest of your document's text and fonts intact.
