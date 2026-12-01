@@ -1,0 +1,7 @@
+.DS_Store
+.build/
+dist/
+Vendor/
+*.xcodeproj
+*.xcworkspace
+AppIcon.iconset/
