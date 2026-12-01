@@ -30,6 +30,7 @@ BIN_PATH="$(swift build -c release --show-bin-path)/$APP_NAME"
 echo "==> Assembling $APP_NAME.app..."
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
+touch "$DIST/.metadata_never_index"
 cp "$BIN_PATH" "$APP/Contents/MacOS/$APP_NAME"
 cp "$ROOT/Vendor/PDFium/lib/libpdfium.dylib" "$APP/Contents/Frameworks/libpdfium.dylib"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
@@ -44,6 +45,9 @@ codesign --force --sign - "$APP"
 
 echo "==> Verifying signature..."
 codesign --verify --strict "$APP" && echo "    signature OK"
+
+# Prevent local build artifact from appearing as a duplicate in Launchpad / App Launcher.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$APP" >/dev/null 2>&1 || true
 
 echo ""
 echo "Built $APP"
