@@ -38,10 +38,10 @@ A featherweight **macOS PDF redaction app** for Apple Silicon. Drag and drop a s
 ### Homebrew (recommended)
 
 ```bash
-brew install --cask dwyi84/tap/maskninja
+brew install --cask --no-quarantine dwyi84/tap/maskninja
 ```
 
-Because the app is signed ad-hoc rather than notarized by Apple, right-click **MaskNinja.app → Open** on first launch, or clear quarantine:
+`MaskNinja` is signed ad-hoc rather than notarized by Apple. Passing `--no-quarantine` skips the Gatekeeper warning on first launch. If you installed without `--no-quarantine` and macOS blocks the first launch, right-click **MaskNinja.app → Open** or run:
 
 ```bash
 xattr -dr com.apple.quarantine "$HOME/Applications/MaskNinja.app"
